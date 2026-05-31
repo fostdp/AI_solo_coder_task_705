@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "operation_id": null,
+    "scraper_positions": "[{\"id\":0,\"position\":0.7304999999999757,\"hasWater\":true,\"waterAmount\":0.2517573259614649},{\"id\":1,\"position\":0.8554999999999757,\"hasWater\":true,\"waterAmount\":0.252481786807609},{\"id\":2,\"position\":0.9804999999999757,\"hasWater\":false,\"waterAmount\":0},{\"id\":3,\"position\":0.10549999999997572,\"hasWater\":true,\"waterAmount\":0.05033576135892283},{\"id\":4,\"position\":0.23049999999997572,\"hasWater\":false,\"waterAmount\":-5.893633422804029},{\"id\":5,\"position\":0.3554999999999757,\"hasWater\":false,\"waterAmount\":-25.70528656735531},{\"id\":6,\"position\":0.4804999999999757,\"hasWater\":true,\"waterAmount\":0.2516627476314946},{\"id\":7,\"position\":0.6054999999999757,\"hasWater\":true,\"waterAmount\":0.2520463482497898}]",
+    "water_level": 0.8825126972938094,
+    "flow_rate": 6.061224765324893,
+    "efficiency": 92.7658321593957,
+    "chain_wear": 0.05243499999999707,
+    "scraper_count": 8,
+    "scraper_speed": 5,
+    "trough_angle": 30,
+    "total_water_lifted": 227.34509633402365,
+    "volumetric_efficiency": 10.102041275541488,
+    "theoretical_flow": 60,
+    "timestamp": "2026-05-31T13:59:06.198Z"
+  }
+]

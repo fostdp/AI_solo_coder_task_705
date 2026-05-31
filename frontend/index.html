@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古代拔车提水模拟 - 古代水利工程数字博物馆</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>🏺 古代拔车提水模拟</h1>
+                    <p class="subtitle">Ancient Water Lifting Wheel Simulation - 古代水利工程数字博物馆</p>
+                </div>
+                <div class="header-right">
+                    <select id="toolSelector" class="tool-selector">
+                        <option value="1">龙骨水车 (东汉)</option>
+                        <option value="2">筒车 (唐代)</option>
+                        <option value="3">桔槔 (商代)</option>
+                        <option value="4">辘轳 (周代)</option>
+                        <option value="5">高转筒车 (宋代)</option>
+                        <option value="6">牛转翻车 (元代)</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <div class="canvas-container">
+                    <canvas id="simulationCanvas" width="900" height="500"></canvas>
+                    <div class="water-indicator">
+                        <span>💧 水源</span>
+                        <span class="water-arrow">↑</span>
+                    </div>
+                    <div class="tool-info-badge" id="toolInfoBadge">
+                        <span class="tool-name">龙骨水车</span>
+                        <span class="tool-dynasty">东汉 · 毕岚</span>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h4>📈 效率曲线分析</h4>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-chart="speed">速度-效率</button>
+                            <button class="chart-tab" data-chart="angle">角度-效率</button>
+                            <button class="chart-tab" data-chart="submerged">浸没深度</button>
+                            <button class="chart-tab" data-chart="realtime">实时数据</button>
+                        </div>
+                        <canvas id="chartCanvas" width="860" height="280"></canvas>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-color" style="background: #4CAF50;"></span> 实际流量</span>
+                            <span class="legend-item"><span class="legend-color" style="background: #2196F3;"></span> 理论流量</span>
+                            <span class="legend-item"><span class="legend-color" style="background: #FF9800;"></span> 效率 %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3>⚙️ 运行控制</h3>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">▶ 开始</button>
+                        <button id="pauseBtn" class="btn btn-secondary">⏸ 暂停</button>
+                        <button id="resetBtn" class="btn btn-warning">🔄 重置</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>🔧 参数调节</h3>
+                    
+                    <div class="control-group">
+                        <label>
+                            刮板速度: <span id="speedValue">5.0</span> m/s
+                        </label>
+                        <input type="range" id="speedControl" min="0.5" max="15" step="0.5" value="5">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            槽体倾角: <span id="angleValue">30</span>°
+                        </label>
+                        <input type="range" id="angleControl" min="10" max="60" step="1" value="30">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            刮板数量: <span id="scraperCountValue">8</span>
+                        </label>
+                        <input type="range" id="scraperCountControl" min="4" max="16" step="1" value="8">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>💧 水位控制</h3>
+                    
+                    <div class="control-group">
+                        <label>
+                            初始水位: <span id="initWaterLevelValue">100</span>%
+                        </label>
+                        <input type="range" id="initWaterLevelControl" min="10" max="100" step="5" value="100">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            实时水位: <span id="waterLevelValue">100.0</span>%
+                        </label>
+                        <input type="range" id="waterLevelControl" min="0" max="100" step="1" value="100">
+                    </div>
+
+                    <div class="water-control-buttons">
+                        <button id="addWaterBtn" class="btn btn-info">➕ 补水</button>
+                        <button id="drainWaterBtn" class="btn btn-secondary">➖ 排水</button>
+                    </div>
+
+                    <div class="water-status">
+                        <div class="water-bar-container">
+                            <div class="water-bar-fill" id="waterBarFill"></div>
+                            <span class="water-bar-label" id="waterBarLabel">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>📊 实时数据</h3>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="label">提水流量</span>
+                            <span class="value" id="flowRate">0.00</span>
+                            <span class="unit">L/s</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">累计提水量</span>
+                            <span class="value" id="totalWater">0.00</span>
+                            <span class="unit">L</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">机械效率</span>
+                            <span class="value" id="efficiency">0.0</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">容积效率</span>
+                            <span class="value" id="volumetricEfficiency">0.0</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">平均浸没深度</span>
+                            <span class="value" id="submergedDepth">0.0</span>
+                            <span class="unit">cm</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">磨损系数</span>
+                            <span class="value" id="wearFactor">0.0</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">劳动功率</span>
+                            <span class="value" id="power">0.0</span>
+                            <span class="unit">W</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">链条转速</span>
+                            <span class="value" id="chainSpeed">0.0</span>
+                            <span class="unit">rpm</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">运行时间</span>
+                            <span class="value" id="runTime">0</span>
+                            <span class="unit">s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>💾 数据存储</h3>
+                    <div class="button-group">
+                        <button id="saveBtn" class="btn btn-success">💾 保存参数</button>
+                        <button id="analysisBtn" class="btn btn-info">📊 效率分析</button>
+                        <button id="loadBtn" class="btn btn-secondary">📋 历史记录</button>
+                    </div>
+                    <div id="historyPanel" class="history-panel hidden">
+                        <div class="history-header">
+                            <h4>历史记录</h4>
+                            <button id="closeHistory" class="btn-close">✕</button>
+                        </div>
+                        <div id="historyList" class="history-list"></div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>🗂️ 水利工具对比</h3>
+                    <div id="toolComparison" class="tool-comparison">
+                        <div class="comparison-loading">加载中...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h4>📖 拔车简介</h4>
+                <p id="toolDescription">拔车（又称龙骨水车）是中国古代重要的提水灌溉工具，通过手摇曲柄带动链条刮板，将水从低处提升至高处。</p>
+            </div>
+            <div class="info-card">
+                <h4>🔬 物理模型</h4>
+                <p>本模拟采用简化链传动模型，考虑刮板速度、槽体倾角对提水量和效率的影响，计算基于流体力学基本原理。</p>
+            </div>
+            <div class="info-card">
+                <h4>💡 使用提示</h4>
+                <p>调节刮板速度和槽体倾角，观察提水效率的变化。适中的速度和角度通常能获得最佳的综合效率。</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="simulation.js"></script>
+</body>
+</html>

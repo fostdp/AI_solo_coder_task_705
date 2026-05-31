@@ -1,0 +1,117 @@
+[
+  {
+    "id": 1,
+    "name": "龙骨水车",
+    "type": "chain_pump",
+    "dynasty": "东汉",
+    "inventor": "毕岚",
+    "year": 186,
+    "material": "wood_bamboo",
+    "max_lift_height": 3,
+    "typical_flow_rate": 2.5,
+    "typical_efficiency": 45,
+    "description": "又称翻车、拔车，是中国古代最著名的提水工具，通过手摇或脚踏驱动链条刮板提水。",
+    "regions": ["长江流域", "黄河流域"],
+    "parameters": {
+      "default_scraper_count": 8,
+      "default_angle": 30,
+      "default_speed": 5,
+      "scraper_width": 0.3,
+      "scraper_height": 0.15,
+      "trough_length": 5
+    }
+  },
+  {
+    "id": 2,
+    "name": "筒车",
+    "type": "water_wheel",
+    "dynasty": "唐代",
+    "inventor": "未知",
+    "year": 700,
+    "material": "wood_bamboo",
+    "max_lift_height": 15,
+    "typical_flow_rate": 5,
+    "typical_efficiency": 60,
+    "description": "利用水力驱动的大型提水工具，竹筒随轮转动取水，自动倾倒至水槽。",
+    "regions": ["西南地区", "江南地区"],
+    "parameters": {
+      "wheel_diameter": 10,
+      "bamboo_count": 12,
+      "default_flow_rate": 5
+    }
+  },
+  {
+    "id": 3,
+    "name": "桔槔",
+    "type": "lever",
+    "dynasty": "商代",
+    "inventor": "未知",
+    "year": -1600,
+    "material": "wood_stone",
+    "max_lift_height": 2,
+    "typical_flow_rate": 0.5,
+    "typical_efficiency": 30,
+    "description": "利用杠杆原理的原始提水工具，一端系重物，一端系水桶，省力便捷。",
+    "regions": ["中原地区", "华北平原"],
+    "parameters": {
+      "lever_length": 4,
+      "counterweight": 20
+    }
+  },
+  {
+    "id": 4,
+    "name": "辘轳",
+    "type": "winch",
+    "dynasty": "周代",
+    "inventor": "史佚",
+    "year": -1046,
+    "material": "wood_rope",
+    "max_lift_height": 10,
+    "typical_flow_rate": 0.3,
+    "typical_efficiency": 25,
+    "description": "利用轮轴原理的井用提水工具，通过曲柄转动卷筒提升水桶。",
+    "regions": ["北方地区", "黄土高原"],
+    "parameters": {
+      "drum_diameter": 0.3,
+      "crank_length": 0.4,
+      "rope_length": 15
+    }
+  },
+  {
+    "id": 5,
+    "name": "高转筒车",
+    "type": "high_water_wheel",
+    "dynasty": "宋代",
+    "inventor": "未知",
+    "year": 1000,
+    "material": "wood_bamboo_iron",
+    "max_lift_height": 30,
+    "typical_flow_rate": 3,
+    "typical_efficiency": 55,
+    "description": "可提水至更高处的改良筒车，上下两轮配合，适合山区梯田灌溉。",
+    "regions": ["福建", "江西", "四川"],
+    "parameters": {
+      "upper_wheel_height": 20,
+      "bamboo_count": 16
+    }
+  },
+  {
+    "id": 6,
+    "name": "牛转翻车",
+    "type": "animal_driven",
+    "dynasty": "元代",
+    "inventor": "王祯",
+    "year": 1313,
+    "material": "wood_iron",
+    "max_lift_height": 3,
+    "typical_flow_rate": 8,
+    "typical_efficiency": 55,
+    "description": "以牛、马等牲畜驱动的大型龙骨水车，效率远高于人力。",
+    "regions": ["江南水乡", "太湖流域"],
+    "parameters": {
+      "gear_ratio": 8,
+      "animal_power": 1,
+      "scraper_count": 12
+    }
+  }
+]
